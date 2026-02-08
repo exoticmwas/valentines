@@ -1,0 +1,166 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Georgia", serif;
+}
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle at top, #3a0000 0%, #000 65%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  animation: heartbeat 2s infinite;
+}
+
+/* Heartbeat pulsing background */
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+/* Card */
+.card {
+  background: #050505;
+  width: 400px;
+  padding: 40px 20px;
+  border-radius: 20px;
+  text-align: center;
+  border: 2px solid rgba(255,0,0,0.7);
+  box-shadow: 0 0 60px rgba(255,0,0,0.7);
+  z-index: 2;
+}
+
+/* Heading */
+h1 {
+  color: #ff4d4d;
+  text-shadow: 0 0 10px #ff1a1a, 0 0 20px #ff4d4d;
+  margin-bottom: 30px;
+}
+
+.name {
+  display: block;
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: #ff6666;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.btn {
+  padding: 12px 25px;
+  border-radius: 30px;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.yes {
+  background: linear-gradient(135deg,#ff0000,#8b0000);
+  color: black;
+  font-weight: bold;
+  box-shadow: 0 0 20px rgba(255,0,0,0.9);
+}
+
+.yes:hover { transform: scale(1.1); }
+
+.no {
+  background: #0d0d0d;
+  color: #555;
+  border: 1px solid #1f1f1f;
+}
+
+/* Result text */
+#result {
+  display: none;
+  margin-top: 20px;
+  font-size: 18px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 20px rgba(5, 7, 15, 0.9);
+  color: #af1212;
+}
+
+/* Card shake + glow after YES */
+.card.accepted {
+  animation: shake 0.6s ease, finalGlow 3s infinite;
+}
+
+/* Effects container */
+#effects {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Flowers */
+.flower {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle fill="red" cx="32" cy="32" r="10"/></svg>') no-repeat center;
+  background-size: contain;
+  animation: floatUp linear infinite;
+}
+
+/* Fireworks */
+.firework {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: yellow;
+  border-radius: 50%;
+  box-shadow: 0 0 10px yellow, 0 0 20px orange, 0 0 30px red;
+  animation: explode forwards;
+}
+
+/* Sparkles */
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 6px white, 0 0 12px rgba(255,255,255,0.6);
+  animation: sparkleMove linear infinite;
+}
+
+/* Animations */
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(0.5); opacity: 0.7; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+@keyframes explode {
+  0% { transform: scale(0); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.8; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+@keyframes sparkleMove {
+  0% { transform: translateY(0) scale(0.5); opacity: 0.6; }
+  100% { transform: translateY(-100vh) scale(1); opacity: 0; }
+}
+
+@keyframes shake {
+  0% { transform: translate(0); }
+  20% { transform: translate(-6px,4px); }
+  40% { transform: translate(6px,-4px); }
+  60% { transform: translate(-4px,2px); }
+  80% { transform: translate(4px,-2px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes finalGlow {
+  0%,100% { box-shadow: 0 0 40px rgba(255,0,0,0.6); }
+  50% { box-shadow: 0 0 120px rgba(255,0,0,1); }
+}
